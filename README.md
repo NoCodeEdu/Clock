@@ -18,6 +18,7 @@ Fullscreen clock pages for a Windows 11 single-app kiosk (Microsoft Edge kiosk m
 
 - `?24h=1`: 24-hour time (AM/PM hidden)
 - `?refresh=off`: turn off the daily 3:00 AM update check
+- `?drift=off`: turn off the burn-in drift
 
 Combine with `&`, e.g. `.../led/?24h=1&refresh=off`.
 
@@ -25,6 +26,7 @@ Combine with `&`, e.g. `.../led/?24h=1&refresh=off`.
 
 - Time, date and time zone come from the Windows clock. No time server is contacted by the page.
 - Each style is designed on a 1280 × 720 stage that scales to fit any screen.
+- To protect OLED screens from burn-in, the clock glides slowly (up to ~16 px from centre, under 0.1 px per second) along a looping path.
 - Fonts load from Google Fonts. If they can't load, a built-in Windows font is used.
 - Once a day between 3:00 and 3:04 AM the page checks it can reach GitHub and reloads, so pushed changes reach the kiosk. If offline, it keeps running.
 
