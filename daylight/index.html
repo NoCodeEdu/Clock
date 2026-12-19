@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock · Daylight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Inter:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../assets/clock.css">
+<style>
+  body { background: #F4F1EA; }
+  .stage {
+    background: #F4F1EA; color: #1A1A1A;
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+    padding: 72px 88px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .grotesk { font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .greeting { font-size: 40px; font-weight: 700; }
+  .weekday { font-size: 28px; font-weight: 600; color: #55524B; }
+  .row { display: flex; align-items: flex-start; gap: 24px; }
+  .time {
+    font-size: 300px; font-weight: 700; line-height: 0.9; letter-spacing: -12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .side { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .ampm { font-size: 56px; font-weight: 400; line-height: 1; color: #2F5BD3; }
+  .ss { font-size: 40px; font-weight: 400; line-height: 1; color: #55524B; font-variant-numeric: tabular-nums; }
+  .date { font-size: 26px; font-weight: 600; color: #55524B; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top">
+    <div class="greeting grotesk" id="greeting"></div>
+    <div class="weekday" id="weekday"></div>
+  </div>
+  <div class="row">
+    <div class="time grotesk" id="time"></div>
+    <div class="side">
+      <div class="ampm grotesk" id="ampm" data-ampm></div>
+      <div class="ss grotesk" id="ss"></div>
+    </div>
+  </div>
+  <div class="date" id="date"></div>
+</main>
+<script src="../assets/clock.js"></script>
+<script>
+  function greetingFor(hour) {
+    if (hour < 5) return 'Good night';
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    if (hour < 21) return 'Good evening';
+    return 'Good night';
+  }
+  Clock.start(function (t) {
+    Clock.set('greeting', greetingFor(t.hour24));
+    Clock.set('weekday', t.now.toLocaleDateString(undefined, { weekday: 'long' }));
+    Clock.set('time', t.hh + ':' + t.mm);
+    Clock.set('ampm', t.ampm);
+    Clock.set('ss', t.ss);
+    Clock.set('date', t.now.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }));
+  });
+</script>
+</body>
+</html>

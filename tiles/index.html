@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock · Tiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/clock.css">
+<style>
+  body { background: #17191E; }
+  .stage {
+    background: #17191E; color: #F4F5F7;
+    font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px;
+  }
+  .row { display: flex; align-items: center; gap: 20px; }
+  .tile {
+    position: relative; width: 190px; height: 270px; border-radius: 20px; background: #262A32;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 220px; font-weight: 700; line-height: 1;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .tile::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: #17191E;
+  }
+  .colon { display: flex; flex-direction: column; gap: 36px; padding: 0 12px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: #FF7A59; }
+  .side { align-self: flex-start; display: flex; flex-direction: column; gap: 8px; margin-top: 56px; margin-left: 8px; }
+  .small { font-size: 36px; font-weight: 500; line-height: 1; color: #A9AEB8; font-variant-numeric: tabular-nums; }
+  .dates { display: flex; gap: 20px; align-items: center; font-size: 34px; font-weight: 500; }
+  .weekday { color: #FF7A59; }
+  .sep { width: 8px; height: 8px; border-radius: 50%; background: #4A505C; }
+  .date { color: #A9AEB8; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="row">
+    <div class="tile" id="h1"></div>
+    <div class="tile" id="h2"></div>
+    <div class="colon"><div class="dot"></div><div class="dot"></div></div>
+    <div class="tile" id="m1"></div>
+    <div class="tile" id="m2"></div>
+    <div class="side">
+      <div class="small" id="ampm" data-ampm></div>
+      <div class="small" id="ss"></div>
+    </div>
+  </div>
+  <div class="dates">
+    <div class="weekday" id="weekday"></div>
+    <div class="sep"></div>
+    <div class="date" id="date"></div>
+  </div>
+</main>
+<script src="../assets/clock.js"></script>
+<script>
+  Clock.start(function (t) {
+    Clock.set('h1', t.hh2[0]);
+    Clock.set('h2', t.hh2[1]);
+    Clock.set('m1', t.mm[0]);
+    Clock.set('m2', t.mm[1]);
+    Clock.set('ampm', t.ampm);
+    Clock.set('ss', t.ss);
+    Clock.set('weekday', t.now.toLocaleDateString(undefined, { weekday: 'long' }));
+    Clock.set('date', t.now.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock · Amber LED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="../assets/clock.css">
+<style>
+  body { background: #110C07; }
+  .stage {
+    --glow: #FFA43B;
+    background: #110C07; color: var(--glow);
+    font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+  }
+  .row {
+    display: flex; align-items: flex-start; gap: 20px;
+    text-shadow: 0 0 24px rgba(255, 164, 59, 0.6), 0 0 4px rgba(255, 164, 59, 0.6);
+  }
+  .time {
+    font-size: 220px; font-weight: 800; line-height: 1; letter-spacing: -6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 28px; }
+  .ampm {
+    padding: 6px 16px; border: 2px solid rgba(255, 164, 59, 0.33); border-radius: 8px;
+    font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: 6px;
+  }
+  .ss { font-size: 96px; font-weight: 800; line-height: 1; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  .dates {
+    display: flex; gap: 48px; font-size: 32px; font-weight: 500;
+    letter-spacing: 6px; text-transform: uppercase;
+  }
+  .box { padding: 10px 22px; border: 2px solid rgba(255, 164, 59, 0.33); border-radius: 8px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="row">
+    <div class="time" id="time"></div>
+    <div class="side">
+      <div class="ampm" id="ampm" data-ampm></div>
+      <div class="ss" id="ss"></div>
+    </div>
+  </div>
+  <div class="dates">
+    <div class="box" id="weekday"></div>
+    <div class="box" id="date"></div>
+  </div>
+</main>
+<script src="../assets/clock.js"></script>
+<script>
+  Clock.start(function (t) {
+    Clock.set('time', t.hh2 + ':' + t.mm);
+    Clock.set('ampm', t.ampm);
+    Clock.set('ss', t.ss);
+    Clock.set('weekday', t.now.toLocaleDateString(undefined, { weekday: 'short' }));
+    Clock.set('date', t.now.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock · Styles</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh; background: #0B0C0E; color: #F2F2F0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex; justify-content: center;
+  }
+  main { width: 100%; max-width: 720px; padding: 64px 24px; box-sizing: border-box; }
+  h1 { margin: 0 0 8px; font-size: 40px; font-weight: 600; }
+  p { margin: 0 0 32px; color: #9A9DA3; font-size: 18px; line-height: 1.5; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 18px 22px; border-radius: 12px; background: #17191E; color: #F2F2F0;
+    text-decoration: none; font-size: 20px; min-height: 44px; box-sizing: border-box;
+  }
+  a:hover, a:focus-visible { background: #262A32; outline: 2px solid #5B8CFF; outline-offset: 2px; }
+  span { color: #9A9DA3; font-size: 16px; }
+  code { color: #F2F2F0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clock styles</h1>
+  <p>Open a style to use it. Point the kiosk at the style's own address, for example <code>…/Clock/minimal/</code>. Add <code>?24h=1</code> to an address for 24-hour time.</p>
+  <ul>
+    <li><a href="minimal/">Minimal <span>dark, thin numbers</span></a></li>
+    <li><a href="minimal-light/">Minimal (inverted) <span>white background</span></a></li>
+    <li><a href="led/">Amber LED <span>glowing digits</span></a></li>
+    <li><a href="tiles/">Tiles <span>flip-clock cards</span></a></li>
+    <li><a href="daylight/">Daylight <span>light, with greeting</span></a></li>
+  </ul>
+</main>
+</body>
+</html>

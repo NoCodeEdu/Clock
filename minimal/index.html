@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock · Minimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap">
+<link rel="stylesheet" href="../assets/clock.css">
+<style>
+  body { background: #0B0C0E; }
+  .stage {
+    background: #0B0C0E; color: #F2F2F0;
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; position: relative;
+  }
+  .row { display: flex; align-items: flex-start; gap: 16px; }
+  .time {
+    font-family: Arial, sans-serif; font-size: 280px; font-weight: 400;
+    line-height: 1; letter-spacing: -8px; font-variant-numeric: tabular-nums;
+  }
+  .side { display: flex; flex-direction: column; gap: 10px; margin-top: 44px; }
+  .small { font-size: 40px; line-height: 1; color: #9A9DA3; font-variant-numeric: tabular-nums; }
+  .date { font-family: Arial, sans-serif; font-size: 34px; color: #9A9DA3; letter-spacing: 1px; }
+  .track { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #1C1E22; }
+  .fill { height: 4px; width: 0; background: #5B8CFF; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="row">
+    <div class="time" id="time"></div>
+    <div class="side">
+      <div class="small" id="ampm" data-ampm></div>
+      <div class="small" id="ss"></div>
+    </div>
+  </div>
+  <div class="date" id="date"></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</main>
+<script src="../assets/clock.js"></script>
+<script>
+  var fill = document.getElementById('fill');
+  Clock.start(function (t) {
+    Clock.set('time', t.hh + ':' + t.mm);
+    Clock.set('ampm', t.ampm);
+    Clock.set('ss', t.ss);
+    Clock.set('date', t.now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
+    fill.style.width = ((t.now.getSeconds() + 1) / 60 * 100).toFixed(2) + '%';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Shared base for every clock style.
+   Each style is designed on a fixed 1280 x 720 "stage"; clock.js scales the
+   stage to fit any screen while keeping its proportions. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;             /* hide the mouse pointer on the kiosk */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  flex: none;
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  transform-origin: center center;
+}
+
+[hidden] {
+  display: none !important;
+}
