@@ -14,7 +14,7 @@
     background: #FFFFFF; color: #111111;
     font-family: Inter, 'Segoe UI', system-ui, sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 8px; position: relative;
+    gap: 8px;
   }
   .row { display: flex; align-items: flex-start; gap: 16px; }
   .time {
@@ -24,8 +24,6 @@
   .side { display: flex; flex-direction: column; gap: 10px; margin-top: 44px; }
   .small { font-size: 40px; line-height: 1; color: #5F6368; font-variant-numeric: tabular-nums; }
   .date { font-family: Arial, sans-serif; font-size: 34px; color: #5F6368; letter-spacing: 1px; }
-  .track { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #E6E6E6; }
-  .fill { height: 4px; width: 0; background: #2F5BD3; }
 </style>
 </head>
 <body>
@@ -38,17 +36,14 @@
     </div>
   </div>
   <div class="date" id="date"></div>
-  <div class="track"><div class="fill" id="fill"></div></div>
 </main>
 <script src="../assets/clock.js"></script>
 <script>
-  var fill = document.getElementById('fill');
   Clock.start(function (t) {
     Clock.set('time', t.hh + ':' + t.mm);
     Clock.set('ampm', t.ampm);
     Clock.set('ss', t.ss);
     Clock.set('date', t.now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
-    fill.style.width = ((t.now.getSeconds() + 1) / 60 * 100).toFixed(2) + '%';
   });
 </script>
 </body>
